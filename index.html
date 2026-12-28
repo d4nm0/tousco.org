@@ -20,7 +20,7 @@ section[id]{scroll-margin-top:16px}
 body{margin:0;background:#0E1612}
 a{color:#8FD3A8}a:hover{color:#EEF2EC}
 h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif}
-@media (max-width:600px){.card-pad{padding:24px!important}.chips{gap:8px!important}.chips>div{padding:10px!important}.chips span{font-size:13px!important}}
+@media (max-width:600px){.nav-link{display:none}.card-pad{padding:24px!important}.chips{gap:8px!important}.chips>div{padding:10px!important}.chips span{font-size:13px!important}}
 </style>
 </head>
 <body>
@@ -33,12 +33,12 @@ h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif}
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.5px">TousCo</span>
 </a>
 <nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; font-size: 15px; font-weight: 500">
-<a href="#mission" style="color: #EEF2EC; text-decoration: none">Notre mission</a>
-<a href="#fonctionnement" style="color: #EEF2EC; text-decoration: none">Comment ça marche</a>
-<a href="#pour-qui" style="color: #EEF2EC; text-decoration: none">Pour qui ?</a>
-<a href="#libre" style="color: #EEF2EC; text-decoration: none">Logiciel libre</a>
+<a class="nav-link" href="#mission" style="color: #EEF2EC; text-decoration: none">Notre mission</a>
+<a class="nav-link" href="#fonctionnement" style="color: #EEF2EC; text-decoration: none">Comment ça marche</a>
+<a class="nav-link" href="#pour-qui" style="color: #EEF2EC; text-decoration: none">Pour qui ?</a>
+<a class="nav-link" href="#libre" style="color: #EEF2EC; text-decoration: none">Logiciel libre</a>
 <a href="la-carte.html" style="color: #EEF2EC; text-decoration: none">La Carte</a>
-<a href="#contact" style="color: #EEF2EC; text-decoration: none">Contact</a>
+<a class="nav-link" href="#contact" style="color: #EEF2EC; text-decoration: none">Contact</a>
 <a href="#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #8FD3A8; color: #0E1612; text-decoration: none; font-weight: 600">Donner du matériel</a>
 </nav>
 </div>
@@ -203,5 +203,6 @@ h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif}
 </div>
 </footer>
 </div>
+
 </body>
 </html>

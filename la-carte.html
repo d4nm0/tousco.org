@@ -23,7 +23,10 @@ h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif}
 .cmp{border-collapse:separate;border-spacing:0;overflow:clip}
 .cmp tbody th,.cmp tbody td{border-bottom:1px solid #24332B}
 .cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:none}
-@media (max-width:600px){.card-pad{padding:24px!important}.only-m{display:block!important}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"head video" "body video";column-gap:64px;row-gap:26px;align-items:center}
+.hero-head{grid-area:head;align-self:end}.hero-body{grid-area:body;align-self:start}.hero-video{grid-area:video}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "video" "body";row-gap:32px;padding-top:48px!important}.hero-video video{width:270px!important}}
+@media (max-width:600px){.card-pad{padding:24px!important}.only-m{display:block!important}.nav-link{display:none}}
 </style>
 </head>
 <body>
@@ -36,24 +39,25 @@ h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif}
 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.5px">TousCo</span>
 </a>
 <nav aria-label="Navigation de la page" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; font-size: 15px; font-weight: 500">
-<a href="./" style="color: #EEF2EC; text-decoration: none">Accueil</a>
-<a href="#fonctions" style="color: #EEF2EC; text-decoration: none">Fonctionnalités</a>
-<a href="#images" style="color: #EEF2EC; text-decoration: none">En images</a>
-<a href="#vie-privee" style="color: #EEF2EC; text-decoration: none">Vie privée</a>
-<a href="#comparatif" style="color: #EEF2EC; text-decoration: none">Comparatif</a>
-<a href="#telecharger" style="color: #EEF2EC; text-decoration: none">Télécharger</a>
+<a class="nav-link" href="./" style="color: #EEF2EC; text-decoration: none">Accueil</a>
+<a class="nav-link" href="#fonctions" style="color: #EEF2EC; text-decoration: none">Fonctionnalités</a>
+<a class="nav-link" href="#vie-privee" style="color: #EEF2EC; text-decoration: none">Vie privée</a>
+<a class="nav-link" href="#comparatif" style="color: #EEF2EC; text-decoration: none">Comparatif</a>
+<a class="nav-link" href="#telecharger" style="color: #EEF2EC; text-decoration: none">Télécharger</a>
 <a href="https://carte.tousco.org" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #8FD3A8; color: #0E1612; text-decoration: none; font-weight: 600">Ouvrir La Carte</a>
 </nav>
 </div>
 </header>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
-<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<section class="hero" style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 96px">
+<div class="hero-head" style="min-width: 0; display: flex; flex-direction: column; gap: 26px">
 <div style="display: flex; align-items: center; gap: 14px">
 <img src="la-carte-icone.png" alt="Icône de l'application La Carte" style="width: 64px; height: 64px; border-radius: 16px">
-<span style="padding: 8px 14px; border-radius: 999px; background: #1A3326; color: #8FD3A8; font-size: 14px; font-weight: 600">Une application de l'association TousCo</span>
+<span style="padding: 8px 14px; border-radius: 999px; background: #1A3326; color: #8FD3A8; font-size: 14px; font-weight: 600">Par TousCo</span>
 </div>
 <h1 style="margin: 0; font-size: clamp(40px, 5.4vw, 68px); line-height: 1.02; letter-spacing: -2px; font-weight: 800">La Carte, la navigation en données libres.</h1>
+</div>
+<div class="hero-body" style="min-width: 0; display: flex; flex-direction: column; gap: 26px">
 <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #A9B8AE; max-width: 580px">Une carte de toute la France fondée uniquement sur des données ouvertes, pensée comme une alternative aux applications de navigation traditionnelles. Sans compte, sans publicité, sans mesure d'audience.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="https://carte.tousco.org" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #8FD3A8; color: #0E1612; text-decoration: none; font-weight: 600; font-size: 16px">Ouvrir La Carte</a>
@@ -61,7 +65,7 @@ h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif}
 </div>
 <p style="margin: 0; font-size: 15px; color: #93A399">Marche aussi dans le navigateur, sur iPhone comme sur ordinateur.</p>
 </div>
-<div style="flex: 0 1 340px; min-width: 0; display: flex; justify-content: center">
+<div class="hero-video" style="min-width: 0; display: flex; justify-content: center">
 <video id="lc-video" src="captures/la-carte.mp4" poster="captures/la-carte-video-poster.jpg" autoplay muted loop playsinline controls aria-label="Vidéo de présentation de La Carte : guidage, mode nuit, commerces, prix du carburant, recharges, Android Auto et widgets" style="width: 320px; max-width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 28px; border: 1px solid #2C4A38; box-shadow: 0 24px 60px rgba(0,0,0,0.45); background: #185438"></video>
 </div>
 </section>
@@ -72,35 +76,14 @@ h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif}
 <span style="font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #8FD3A8">Fonctionnalités</span>
 <h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; letter-spacing: -1px; font-weight: 700">Tout ce qu'il faut pour se déplacer, partout en France.</h2>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
 <div style="border-radius: 22px; background: #1E2E25; padding: 26px; display: flex; flex-direction: column; gap: 10px"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c3-7 11-7 14-14" stroke="#8FD3A8" stroke-width="1.8" fill="none" stroke-linecap="round"></path><circle cx="5" cy="19" r="2" fill="#8FD3A8"></circle><path d="M16 4h4v4" stroke="#8FD3A8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><h3 style="margin: 0; font-size: 19px; font-weight: 700">Itinéraires et guidage</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A9B8AE">Calcul d'itinéraires et guidage à la voix, même écran éteint sur Android.</p></div>
-<div style="border-radius: 22px; background: #1E2E25; padding: 26px; display: flex; flex-direction: column; gap: 10px"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3" stroke="#8FD3A8" stroke-width="1.8" fill="none"></rect><path d="M5 11h14M8 21l2-4M16 21l-2-4" stroke="#8FD3A8" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg><h3 style="margin: 0; font-size: 19px; font-weight: 700">Transports en commun</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A9B8AE">Lignes et horaires, vélos en libre-service et covoiturage.</p></div>
-<div style="border-radius: 22px; background: #1E2E25; padding: 26px; display: flex; flex-direction: column; gap: 10px"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="3.5" stroke="#8FD3A8" stroke-width="1.8" fill="none"></circle><circle cx="18" cy="17" r="3.5" stroke="#8FD3A8" stroke-width="1.8" fill="none"></circle><path d="M6 17l4-8h5l3 8M9 6h3" stroke="#8FD3A8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><h3 style="margin: 0; font-size: 19px; font-weight: 700">Voies douces et chemins</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A9B8AE">Pistes cyclables, sentiers de randonnée et chemins de campagne.</p></div>
+<div style="border-radius: 22px; background: #1E2E25; padding: 26px; display: flex; flex-direction: column; gap: 10px"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3" stroke="#8FD3A8" stroke-width="1.8" fill="none"></rect><path d="M5 11h14M8 21l2-4M16 21l-2-4" stroke="#8FD3A8" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg><h3 style="margin: 0; font-size: 19px; font-weight: 700">Transports et voies douces</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A9B8AE">Lignes et horaires, vélos en libre-service, pistes cyclables et sentiers de randonnée.</p></div>
 <div style="border-radius: 22px; background: #1E2E25; padding: 26px; display: flex; flex-direction: column; gap: 10px"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3M8 7h4" stroke="#8FD3A8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><h3 style="margin: 0; font-size: 19px; font-weight: 700">Carburant et recharge</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A9B8AE">Prix des carburants, bornes et état des prises en direct, trajets en voiture électrique avec les arrêts recharge.</p></div>
 <div style="border-radius: 22px; background: #1E2E25; padding: 26px; display: flex; flex-direction: column; gap: 10px"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z" stroke="#F2B84B" stroke-width="1.8" fill="none" stroke-linejoin="round"></path><path d="M12 10v4M12 17h.01" stroke="#F2B84B" stroke-width="2" stroke-linecap="round"></path></svg><h3 style="margin: 0; font-size: 19px; font-weight: 700">Circulation en direct</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A9B8AE">Bouchons, travaux et routes coupées, uniquement à partir de données publiques comme Bison Futé.</p></div>
 <div style="border-radius: 22px; background: #1E2E25; padding: 26px; display: flex; flex-direction: column; gap: 10px"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#8FD3A8" stroke-width="1.8" fill="none"></circle><ellipse cx="12" cy="12" rx="4" ry="9" stroke="#8FD3A8" stroke-width="1.8" fill="none"></ellipse><path d="M3 12h18" stroke="#8FD3A8" stroke-width="1.8"></path></svg><h3 style="margin: 0; font-size: 19px; font-weight: 700">Photos de rue à 360°</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A9B8AE">Les vues Panoramax, la base libre de photos de rue, directement sur la carte.</p></div>
-<div style="border-radius: 22px; background: #1E2E25; padding: 26px; display: flex; flex-direction: column; gap: 10px"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 20h16" stroke="#8FD3A8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><h3 style="margin: 0; font-size: 19px; font-weight: 700">Cartes hors réseau</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A9B8AE">Téléchargez une zone de 10 à 30 km pour garder la carte et les lieux sans connexion.</p></div>
-<div style="border-radius: 22px; background: #1E2E25; padding: 26px; display: flex; flex-direction: column; gap: 10px"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 6 0 0 1 16 0z" stroke="#8FD3A8" stroke-width="1.8" fill="none" stroke-linejoin="round"></path><path d="M10 12v6a2 2 0 0 0 4 0v-6" stroke="#8FD3A8" stroke-width="1.8" fill="none"></path></svg><h3 style="margin: 0; font-size: 19px; font-weight: 700">Et bien plus</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A9B8AE">Coins à champignons, accessibilité des lieux, défibrillateurs, favoris et carnet de sorties.</p></div>
+<div style="border-radius: 22px; background: #1E2E25; padding: 26px; display: flex; flex-direction: column; gap: 10px"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#8FD3A8" stroke-width="1.8" fill="none"></circle><path d="M12 8v8M8 12h8" stroke="#8FD3A8" stroke-width="1.8" stroke-linecap="round"></path></svg><h3 style="margin: 0; font-size: 19px; font-weight: 700">Et bien plus</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A9B8AE">Cartes hors réseau, coins à champignons, accessibilité des lieux, défibrillateurs, favoris et carnet de sorties.</p></div>
 </div>
-</div>
-</section>
-
-<section id="images" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
-<span style="font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #8FD3A8">En images</span>
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; letter-spacing: -1px; font-weight: 700">Un aperçu de l'application.</h2>
-</div>
-<span style="font-size: 14px; color: #93A399">Faites défiler pour tout voir</span>
-</div>
-<div style="display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px">
-<img src="captures/mode-nuit.jpg" alt="Capture de La Carte : guidage en mode nuit" loading="lazy" style="flex: none; width: 250px; height: auto; aspect-ratio: 9 / 16; border-radius: 22px; border: 1px solid #2C4A38; scroll-snap-align: start">
-<img src="captures/commerces.jpg" alt="Capture de La Carte : les commerces autour de vous" loading="lazy" style="flex: none; width: 250px; height: auto; aspect-ratio: 9 / 16; border-radius: 22px; border: 1px solid #2C4A38; scroll-snap-align: start">
-<img src="captures/prix-carburant.jpg" alt="Capture de La Carte : prix du carburant autour de vous" loading="lazy" style="flex: none; width: 250px; height: auto; aspect-ratio: 9 / 16; border-radius: 22px; border: 1px solid #2C4A38; scroll-snap-align: start">
-<img src="captures/recharges-voiture-electrique.jpg" alt="Capture de La Carte : recharges prévues pour une voiture électrique" loading="lazy" style="flex: none; width: 250px; height: auto; aspect-ratio: 9 / 16; border-radius: 22px; border: 1px solid #2C4A38; scroll-snap-align: start">
-<img src="captures/android-auto.jpg" alt="Capture de La Carte sur l'écran d'Android Auto" loading="lazy" style="flex: none; width: 250px; height: auto; aspect-ratio: 9 / 16; border-radius: 22px; border: 1px solid #2C4A38; scroll-snap-align: start">
-<img src="captures/fiche-lieu.jpg" alt="Capture de La Carte : fiche d'un lieu avec horaires et photos de rue" loading="lazy" style="flex: none; width: 250px; height: auto; aspect-ratio: 9 / 16; border-radius: 22px; border: 1px solid #2C4A38; scroll-snap-align: start">
-<img src="captures/widgets.jpg" alt="Capture des widgets de La Carte pour l'écran d'accueil" loading="lazy" style="flex: none; width: 250px; height: auto; aspect-ratio: 9 / 16; border-radius: 22px; border: 1px solid #2C4A38; scroll-snap-align: start">
 </div>
 </section>
 
