@@ -62,7 +62,7 @@ h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif}
 <p style="margin: 0; font-size: 15px; color: #93A399">Marche aussi dans le navigateur, sur iPhone comme sur ordinateur.</p>
 </div>
 <div style="flex: 0 1 340px; min-width: 0; display: flex; justify-content: center">
-<img src="captures/guidage-vocal.jpg" alt="Capture de La Carte : guidage à la voix, même écran éteint" style="width: 320px; max-width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 28px; border: 1px solid #2C4A38; box-shadow: 0 24px 60px rgba(0,0,0,0.45)">
+<video id="lc-video" src="captures/la-carte.mp4" poster="captures/la-carte-video-poster.jpg" autoplay muted loop playsinline controls aria-label="Vidéo de présentation de La Carte : guidage, mode nuit, commerces, prix du carburant, recharges, Android Auto et widgets" style="width: 320px; max-width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 28px; border: 1px solid #2C4A38; box-shadow: 0 24px 60px rgba(0,0,0,0.45); background: #185438"></video>
 </div>
 </section>
 
@@ -195,5 +195,6 @@ h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif}
 </div>
 </footer>
 </div>
+<script>(function(){var v=document.getElementById('lc-video');if(!v||!window.matchMedia)return;var m=matchMedia('(prefers-reduced-motion: reduce)');function u(){if(m.matches){v.pause()}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}}u();m.addEventListener&&m.addEventListener('change',u)})();</script>
 </body>
 </html>
